@@ -4,6 +4,23 @@ A personal repo of Looker work: dashboards, LookML and custom visualizations I h
 
 > Everything here is sample or sanitized. Company, customer and person names, hostnames and IDs have been removed or replaced with placeholders, and are blurred in the GIFs.
 
+## About this code: written by hand, tidied up with AI
+
+I wrote all of the code in this repo by hand about 3–4 years ago (2022–2023), without any AI assistance. That covers the LookML models, views, explores and dashboards, the custom HTML visualizations, the BigQuery SQL and geo logic, and the Airflow and Cloud Function data pipelines.
+
+In 2026 I used an AI coding assistant (Claude Code) only to get the repo ready to publish. It:
+
+- **Wrote the documentation:** this README and `looker_tech_ownership/README.md`.
+- **Removed company and customer details:** it replaced company, customer and product names, hostnames, emails, GCP project IDs, GA4 property IDs and internal project names with generic placeholders.
+- **Edited the demo GIFs:** it blurred names, ticket details and hostnames frame by frame, and replaced the dashboard title on screen.
+- **Renamed the dashboard:** it changed the original "CTO" naming to *Tech Ownership Summary* in folders, files and LookML identifiers.
+- **Made a few small fixes:**
+  - a text fallback when a GA4 property has no logo
+  - example settings keys corrected to match what the DAGs read
+  - a `.gitignore`
+
+The dashboard design, the data modelling and how the code works are unchanged from the original hand-written work.
+
 ## Contents
 
 | Path | What it is |
