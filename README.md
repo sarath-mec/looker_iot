@@ -1,18 +1,44 @@
 # looker_iot
 
-A personal sandbox repo for Looker work on an IoT device-monitoring use case. It is public so that a Looker instance can pull it in as a remote dependency (for example, to load custom visualizations from GitHub).
+A personal repo of Looker work: dashboards, LookML and custom visualizations I have built. It is public so that a Looker instance can pull it in as a remote dependency, for example to load custom visualizations straight from GitHub.
 
-## What's in here
+> Everything here is sample or sanitized. Company, customer and person names, hostnames and IDs have been removed or replaced with placeholders, and are blurred in the GIFs.
 
-| Path | Description |
+## Contents
+
+| Path | What it is |
 | --- | --- |
-| `plugins/x_single_line.js` | Custom Looker visualization (`~Single Line`) that puts every dimension value of a query on one line. |
-| `IOT Dashboard.gif` | Demo of the IoT *Region Level Map* dashboard. |
-| `Geo.gif` | Demo of the BigQuery geo logic behind the map pins. |
+| [`looker_tech_ownership/`](looker_tech_ownership) | LookML project and **custom HTML visualizations** for the Tech Ownership Summary |
+| [`plugins/x_single_line.js`](plugins/x_single_line.js) | `~Single Line` custom visualization |
+| `Tech Ownership Summary.gif` | Demo of the Tech Ownership Summary and its drill-downs |
+| `IOT Dashboard.gif` | Demo of the IoT Region Level Map dashboard |
+| `Geo.gif` | Demo of the BigQuery geo logic behind the IoT map pins |
 
-## Dashboards
+---
 
-### IoT Region Level Map
+## 1. Tech Ownership Summary
+
+![Tech Ownership Summary](Tech%20Ownership%20Summary.gif)
+
+A one-page view of the technology estate a team owns: support tickets, engineering issues, web analytics and platform uptime in one place. Each summary tile is a **custom HTML visualization**: a Looker JavaScript plugin that renders query results into a styled HTML/CSS card, with trend arrows and clickable numbers that open filtered drill-down dashboards.
+
+| Tile | Visualization | Shows |
+| --- | --- | --- |
+| Zendesk Tickets | `x_Zendesk_Metrics` | Created / resolved (last 30 days vs previous 30), highest priority, blocked, idle, total pending, satisfaction % |
+| Customer Issues (JIRA) | `x_Jira_Metrics` | Created / resolved trend, highest priority, in deployment review, pending, blocked |
+| Google Analytics Summary | `x_GA4_Metrics` | Users, sessions, engagement and conversions for each GA4 property vs the previous period |
+| Platform Service Uptime | `x_Grafana_Metrics` | 1, 7 and 30-day uptime for front-line and supporting services |
+| Tag word clouds | — | Project tags on pending JIRA issues, field tags on pending Zendesk tickets |
+
+The GIF also shows the drill-down flow: the Zendesk and JIRA detail dashboards (LookML), a Grafana uptime board and a Looker Studio web-analytics report.
+
+**Data flow:** Zendesk, JIRA, GA4 and Grafana APIs → daily Airflow DAGs and Cloud Functions → BigQuery → LookML views and explores → custom HTML visualizations.
+
+The full LookML, plugin code, sample HTML and setup steps are in [`looker_tech_ownership/README.md`](looker_tech_ownership/README.md).
+
+---
+
+## 2. IoT Region Level Map
 
 ![IoT Dashboard](IOT%20Dashboard.gif)
 
@@ -43,7 +69,11 @@ SELECT
 FROM params
 ```
 
-## Custom visualization: `~Single Line`
+The IoT LookML model, its BigQuery datasets and the `ranked_point` UDF are not included in this repo.
+
+---
+
+## 3. Custom visualization: `~Single Line`
 
 `plugins/x_single_line.js` registers a visualization through `looker.plugins.visualizations.add`. It:
 
@@ -51,19 +81,21 @@ FROM params
 - right-aligns the text and centres it vertically
 - has a **Font Size** option: Large (24px) or Small (10px)
 
-It is meant for compact text tiles, such as the "Heartbeat: 40 minutes ago · Activity: 13 hours ago" status strip on the dashboard above.
+It is meant for compact text tiles, such as the "Heartbeat: 40 minutes ago · Activity: 13 hours ago" status strip on the IoT dashboard.
 
-### Using it in Looker
+---
+
+## Using these visualizations in Looker
 
 **Option 1: Admin → Visualizations**
 
 1. Go to **Admin → Platform → Visualizations → Add Visualization**.
-2. Set the ID to `x_single_line`, the label to `~Single Line`, and the main URL to the raw file:
+2. Set the ID and label, and use the raw GitHub URL as the main URL, for example:
    `https://raw.githubusercontent.com/sarath-mec/looker_iot/main/plugins/x_single_line.js`
 
 **Option 2: Project manifest**
 
-Import this repo as a remote dependency in your LookML project's `manifest.lkml` and declare the visualization:
+Import this repo as a remote dependency in your LookML project's `manifest.lkml` and declare the visualizations you want:
 
 ```lookml
 remote_dependency: looker_iot {
@@ -76,9 +108,12 @@ visualization: {
   label: "~Single Line"
   file: "//looker_iot/plugins/x_single_line.js"
 }
+
+visualization: {
+  id: "x-Zendesk-Metrics"
+  label: "x_Zendesk_Metrics"
+  file: "//looker_iot/looker_tech_ownership/_plugins/zendesk_metrics.js"
+}
 ```
 
-## Notes
-
-- This is a personal or sample repo, not a production project. The LookML model, the BigQuery datasets and the `ranked_point` UDF are not included.
-- Anything committed here is public, because Looker pulls from this repo without credentials.
+`looker_tech_ownership/` is also a complete LookML project in its own right, with its own `manifest.lkml`.

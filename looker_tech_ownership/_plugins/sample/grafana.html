@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script>
+        function renderValues(rowData) {
+
+            /* Get the Values from the Row */
+            fl_uptime_1d = (rowData['fl_uptime_1d'] * 100).toFixed(2);
+            fl_uptime_7d = (rowData['fl_uptime_7d'] * 100).toFixed(2);
+            fl_uptime_30d = (rowData['fl_uptime_30d'] * 100).toFixed(2);
+            ms_uptime_1d = (rowData['ms_uptime_1d'] * 100).toFixed(2);
+            ms_uptime_7d = (rowData['ms_uptime_7d'] * 100).toFixed(2);
+            ms_uptime_30d = (rowData['ms_uptime_30d'] * 100).toFixed(2);
+
+            /* Frontline Services*/
+            if (fl_uptime_1d > 99.9) { color = "LimeGreen"; } else if (fl_uptime_1d > 99) { color = "Orange"; } else { color = "Tomato"; }
+            document.getElementById("fl_uptime_1d").style["color"] = color;
+            document.getElementById("fl_uptime_1d").innerHTML = document.getElementById("fl_uptime_1d").innerHTML.replace('{v}', fl_uptime_1d);
+
+            if (fl_uptime_7d > 99.9) { color = "LimeGreen"; } else if (fl_uptime_7d > 99) { color = "Orange"; } else { color = "Tomato"; }
+            document.getElementById("fl_uptime_7d").style["color"] = color;
+            document.getElementById("fl_uptime_7d").innerHTML = document.getElementById("fl_uptime_7d").innerHTML.replace('{v}', fl_uptime_7d);
+            if (fl_uptime_7d > fl_uptime_1d) { color = "Green"; symbol = "▲"; } else { color = "Red"; symbol = "▼"; };
+            document.getElementById("fl_uptime_7d_symbol").innerHTML = document.getElementById("fl_uptime_7d_symbol").innerHTML.replace('{s}', symbol);
+            document.getElementById("fl_uptime_7d_symbol").style["color"] = color;
+
+            if (fl_uptime_30d > 99.9) { color = "LimeGreen"; } else if (fl_uptime_30d > 99) { color = "Orange"; } else { color = "Tomato"; }
+            document.getElementById("fl_uptime_30d").style["color"] = color;
+            document.getElementById("fl_uptime_30d").innerHTML = document.getElementById("fl_uptime_30d").innerHTML.replace('{v}', fl_uptime_30d);
+            if (fl_uptime_30d > fl_uptime_7d) { color = "Green"; symbol = "▲"; } else { color = "Red"; symbol = "▼"; };
+            document.getElementById("fl_uptime_30d_symbol").innerHTML = document.getElementById("fl_uptime_30d_symbol").innerHTML.replace('{s}', symbol);
+            document.getElementById("fl_uptime_30d_symbol").style["color"] = color;
+
+
+
+            /* Major Supporting Services*/
+            if (ms_uptime_1d > 99.9) { color = "LimeGreen"; } else if (ms_uptime_1d > 99) { color = "Orange"; } else { color = "Tomato"; }
+            document.getElementById("ms_uptime_1d").style["color"] = color;
+            document.getElementById("ms_uptime_1d").innerHTML = document.getElementById("ms_uptime_1d").innerHTML.replace('{v}', ms_uptime_1d);
+
+            if (ms_uptime_7d > 99.9) { color = "LimeGreen"; } else if (ms_uptime_7d > 99) { color = "Orange"; } else { color = "Tomato"; }
+            document.getElementById("ms_uptime_7d").style["color"] = color;
+            document.getElementById("ms_uptime_7d").innerHTML = document.getElementById("ms_uptime_7d").innerHTML.replace('{v}', ms_uptime_7d);
+            if (ms_uptime_7d > ms_uptime_1d) { color = "Green"; symbol = "▲"; } else { color = "Red"; symbol = "▼"; };
+            document.getElementById("ms_uptime_7d_symbol").innerHTML = document.getElementById("ms_uptime_7d_symbol").innerHTML.replace('{s}', symbol);
+            document.getElementById("ms_uptime_7d_symbol").style["color"] = color;
+
+            if (ms_uptime_30d > 99.9) { color = "LimeGreen"; } else if (ms_uptime_30d > 99) { color = "Orange"; } else { color = "Tomato"; }
+            document.getElementById("ms_uptime_30d").style["color"] = color;
+            document.getElementById("ms_uptime_30d").innerHTML = document.getElementById("ms_uptime_30d").innerHTML.replace('{v}', ms_uptime_30d);
+            if (ms_uptime_30d > ms_uptime_7d) { color = "Green"; symbol = "▲"; } else { color = "Red"; symbol = "▼"; };
+            document.getElementById("ms_uptime_30d_symbol").innerHTML = document.getElementById("ms_uptime_30d_symbol").innerHTML.replace('{s}', symbol);
+            document.getElementById("ms_uptime_30d_symbol").style["color"] = color;
+
+        };
+    </script>
+    <!--====================== Copy Starts Here ======================-->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+    </style>
+    <style>
+        .block {
+            font-family: 'Roboto', sans-serif;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 17px;
+            color: #7a7b7b;
+            padding: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-spacing: 0 6px;
+        }
+
+        tr {
+            box-shadow: 0px 3px 0px 0px #c3c4c4;
+            border-radius: 10px;
+        }
+
+        tr:nth-child(odd) {
+            vertical-align: middle;
+            background-color: #f6f7f7;
+        }
+
+        tr:nth-child(even) {
+            vertical-align: middle;
+            background-color: #f6f7f7;
+        }
+
+        td:nth-child(1) {
+            text-align: left;
+            padding: 5px;
+            font-size: 12px;
+            border-radius: 0px 0px 0px 10px;
+        }
+
+        td:nth-child(2) {
+            text-align: center;
+        }
+
+        td:nth-child(3) {
+            text-align: center;
+        }
+
+        td:nth-child(4) {
+            text-align: center;
+            border-radius: 0px 0px 10px 0px;
+        }
+
+        .topstyle {
+            font-size: 15px;
+        }
+
+        .substyle {
+            font-size: 11px;
+        }
+
+        .topstyle1 {
+            font-size: 11px;
+        }
+
+        .substyle1 {
+            color: #abacac;
+            font-size: 10px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: inherit;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .material-icons {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+
+        .material-icons.md-18 {
+            font-size: 18px;
+            vertical-align: -4px;
+        }
+    </style>
+</head>
+
+<body>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <div class="block">
+        <img style="vertical-align:bottom;"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Grafana_icon.svg/351px-Grafana_icon.svg.png"
+            width="22" />
+        <b class="title">Grafana Uptime Summary</b>
+        <table>
+            <colgroup>
+                <col span="1" style="width: 40%; ">
+                <col span="1" style="width: 20%; ">
+                <col span="1" style="width: 20%; ">
+                <col span="1" style="width: 20%; ">
+            </colgroup>
+            <tr style="color:#626262;">
+                <td><span class="material-icons md-18">space_dashboard</span><b> Front-Line Services</b></td>
+                <td>
+                    <b id="fl_uptime_1d" class="topstyle"><a
+                            href="https://your-grafana.example.com/d/your-dashboard-uid/overall-system-status?orgId=1&refresh=30s"
+                            target="_blank">{v}</a> %</b>
+                    <br>
+                    <b class="substyle">1 Day</b>
+                </td>
+                <td>
+                    <b id="fl_uptime_7d_symbol" class="topstyle1">{s} </b>
+                    <b id="fl_uptime_7d" class="topstyle1">{v} %</b>
+                    <br>
+                    <b class="substyle1">7 Days</b>
+                </td>
+                <td>
+                    <b id="fl_uptime_30d_symbol" class="topstyle1">{s} </b>
+                    <b id="fl_uptime_30d" class="topstyle1">{v} %</b>
+                    <br>
+                    <b class="substyle1">30 Days</b>
+                </td>
+            </tr>
+            <tr style="color:#626262 ;">
+                <td><span class="material-icons md-18">lan</span><b> Major-Supporting Services</b></td>
+                <td>
+                    <b id="ms_uptime_1d" class="topstyle"><a
+                            href="https://your-grafana.example.com/d/your-dashboard-uid/overall-system-status?orgId=1&refresh=30s"
+                            target="_blank">{v}</a> %</b>
+                    <br>
+                    <b class="substyle">1 Day</b>
+                </td>
+                <td>
+                    <b id="ms_uptime_7d_symbol" class="topstyle1">{s} </b>
+                    <b id="ms_uptime_7d" class="topstyle1">{v} %</b>
+                    <br>
+                    <b class="substyle1">7 Days</b>
+                </td>
+                <td>
+                    <b id="ms_uptime_30d_symbol" class="topstyle1">{s} </b>
+                    <b id="ms_uptime_30d" class="topstyle1">{v} %</b>
+                    <br>
+                    <b class="substyle1">30 Days</b>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <!--====================== Copy Ends Here ======================-->
+    <script>
+        var rowData = { "fl_uptime_1d": 0.9983055555555551, "fl_uptime_7d": 0.9896498599439761, "fl_uptime_30d": 0.9995031302792425, "ms_uptime_1d": 0.9993021632937893, "ms_uptime_7d": 0.9998610017143127, "ms_uptime_30d": 0.9998015873015865 };
+        /* Call Render Values Function */
+        renderValues(rowData);
+    </script>
+</body>
+
+</html>

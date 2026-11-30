@@ -1,0 +1,247 @@
+[
+  {
+    "report_order": 0,
+    "datasource": "Corporate Site - English",
+    "property_id": "000000001",
+    "metrics": [
+      {
+        "format": "int",
+        "last_0_30_days": 116,
+        "last_31_60_days": 90,
+        "name": "Total users"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 126,
+        "last_31_60_days": 92,
+        "name": "Sessions"
+      },
+      {
+        "format": "float",
+        "last_0_30_days": 1.0862068965517242,
+        "last_31_60_days": 1.0222222222222221,
+        "name": "Sessions per user"
+      },
+      {
+        "format": "percent",
+        "last_0_30_days": 1,
+        "last_31_60_days": 0.782608695652174,
+        "name": "Engagement rate"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 116,
+        "last_31_60_days": 90,
+        "name": "Active Users"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 126,
+        "last_31_60_days": 72,
+        "name": "Engaged sessions"
+      },
+      {
+        "format": "float",
+        "last_0_30_days": 186,
+        "last_31_60_days": 146.309891,
+        "name": "Conversions"
+      }
+    ]
+  },
+  {
+    "report_order": 1,
+    "datasource": "Product Web + App",
+    "property_id": "000000002",
+    "metrics": [
+      {
+        "format": "int",
+        "last_0_30_days": 2368,
+        "last_31_60_days": 2581,
+        "name": "Total users"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 16575,
+        "last_31_60_days": 17750,
+        "name": "Sessions"
+      },
+      {
+        "format": "float",
+        "last_0_30_days": 7.065217391304348,
+        "last_31_60_days": 6.93359375,
+        "name": "Sessions per user"
+      },
+      {
+        "format": "percent",
+        "last_0_30_days": 0.8158069381598794,
+        "last_31_60_days": 0.8143661971830986,
+        "name": "Engagement rate"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 1412,
+        "last_31_60_days": 1538,
+        "name": "New users"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 13522,
+        "last_31_60_days": 14455,
+        "name": "Engaged sessions"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 109416,
+        "last_31_60_days": 112680,
+        "name": "Views"
+      }
+    ]
+  },
+  {
+    "report_order": 2,
+    "datasource": "E-commerce Site",
+    "property_id": "000000003",
+    "metrics": [
+      {
+        "format": "int",
+        "last_0_30_days": 1655,
+        "last_31_60_days": 1562,
+        "name": "Total users"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 1968,
+        "last_31_60_days": 1857,
+        "name": "Sessions"
+      },
+      {
+        "format": "float",
+        "last_0_30_days": 1.204406364749082,
+        "last_31_60_days": 1.2081977878985035,
+        "name": "Sessions per user"
+      },
+      {
+        "format": "percent",
+        "last_0_30_days": 0.6011178861788617,
+        "last_31_60_days": 0.5476575121163166,
+        "name": "Engagement rate"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 1582,
+        "last_31_60_days": 1473,
+        "name": "New users"
+      },
+      {
+        "format": "float",
+        "last_0_30_days": 3,
+        "last_31_60_days": 13,
+        "name": "Conversions"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 16435,
+        "last_31_60_days": 11996,
+        "name": "Views"
+      }
+    ]
+  },
+  {
+    "report_order": 3,
+    "datasource": "Partner Site",
+    "property_id": "000000004",
+    "metrics": [
+      {
+        "format": "int",
+        "last_0_30_days": 119,
+        "last_31_60_days": 88,
+        "name": "Total users"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 133,
+        "last_31_60_days": 94,
+        "name": "Sessions"
+      },
+      {
+        "format": "float",
+        "last_0_30_days": 1.1176470588235294,
+        "last_31_60_days": 1.0804597701149425,
+        "name": "Sessions per user"
+      },
+      {
+        "format": "percent",
+        "last_0_30_days": 0.3157894736842105,
+        "last_31_60_days": 0.3404255319148936,
+        "name": "Engagement rate"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 114,
+        "last_31_60_days": 84,
+        "name": "New users"
+      },
+      {
+        "format": "float",
+        "last_0_30_days": 0,
+        "last_31_60_days": 1,
+        "name": "Conversions"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 149,
+        "last_31_60_days": 101,
+        "name": "Views"
+      }
+    ]
+  },
+  {
+    "report_order": 4,
+    "datasource": "Corporate Site - Portuguese",
+    "property_id": "000000001",
+    "metrics": [
+      {
+        "format": "int",
+        "last_0_30_days": 0,
+        "last_31_60_days": 0,
+        "name": "Total users"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 0,
+        "last_31_60_days": 0,
+        "name": "Sessions"
+      },
+      {
+        "format": "float",
+        "last_0_30_days": 0,
+        "last_31_60_days": 0,
+        "name": "Sessions per user"
+      },
+      {
+        "format": "percent",
+        "last_0_30_days": 0,
+        "last_31_60_days": 0,
+        "name": "Engagement rate"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 0,
+        "last_31_60_days": 0,
+        "name": "Active Users"
+      },
+      {
+        "format": "int",
+        "last_0_30_days": 0,
+        "last_31_60_days": 0,
+        "name": "Engaged sessions"
+      },
+      {
+        "format": "float",
+        "last_0_30_days": 0,
+        "last_31_60_days": 0,
+        "name": "Conversions"
+      }
+    ]
+  }
+]
