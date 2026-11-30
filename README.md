@@ -1,8 +1,32 @@
 # looker_iot
 
-A personal repo of Looker work: dashboards, LookML and custom visualizations I have built. It is public so that a Looker instance can pull it in as a remote dependency, for example to load custom visualizations straight from GitHub.
+> [!NOTE]
+> **Archived, read-only.** This repo is kept as a portfolio piece and is no longer maintained. The code dates from 2022–2023 and targets the Looker, BigQuery, Airflow and GA4 APIs as they were then, so expect some of it to need updating before it runs today. **The ideas are the useful part:** borrow the patterns freely; treat the code as a reference, not a drop-in.
+
+A personal repo of Looker work: dashboards, LookML and custom visualizations I have built. It was public so that a Looker instance could pull it in as a remote dependency, for example to load custom visualizations straight from GitHub.
 
 > Everything here is sample or sanitized. Company, customer and person names, hostnames and IDs have been removed or replaced with placeholders, and are blurred in the GIFs.
+
+## Ideas worth borrowing
+
+If you only skim one section, make it this one. Each idea is explained in more detail further down.
+
+| Idea | Where |
+| --- | --- |
+| **Custom HTML tiles as Looker plugins:** render query results into styled KPI cards with trend arrows and clickable drill-down numbers | [Section 1](#1-tech-ownership-summary), [`looker_tech_ownership/_plugins/`](looker_tech_ownership/_plugins) |
+| **One nested table for a whole hierarchy:** pre-aggregate Region → Hub → Territory → Account → Device into a single row structure, unnest only as deep as the query needs, keep it in BI Engine for instant drill-downs | [How the explores work](#how-the-explores-work) |
+| **Level-aware LookML fields:** use Liquid `_in_query` so one "Geo Point" or "Device Count" field switches to the right level's pre-computed value | [How the explores work](#how-the-explores-work) |
+| **Store totals, not averages:** keep sum and count per level so every rollup is an exact weighted mean | [How the explores work](#how-the-explores-work) |
+| **Stable legend colours:** inject placeholder rows for every status so filters never reshuffle map colours | [How the explores work](#how-the-explores-work) |
+| **Map pins that never overlap:** fan co-located pins into rings computed in Web Mercator tile space, two rings for large groups, a "Void" cluster for devices with no GPS | [Map pins that never overlap](#the-part-i-find-most-interesting-map-pins-that-never-overlap) |
+| **Change-only incremental loads with data-quality checks:** write history only when a record changes, reject stale, future or GPS-less records | [The main idea](#the-main-idea), [`looker_tech_ownership/_pipelines/`](looker_tech_ownership/_pipelines) |
+| **Refresh-marker caching:** a marker table drives the Looker datagroup so dashboards reload exactly when new data lands | [The main idea](#the-main-idea) |
+
+### If you want to reuse the code
+
+- Check current Looker plugin, BigQuery and GA4 Data API docs first; several APIs used here have changed since 2023.
+- If you import this repo as a LookML remote dependency, pin `ref` to a commit SHA rather than `main`.
+- Issues and pull requests are closed. Fork it if you want to build on it.
 
 ## About this code: written by hand, tidied up with AI
 
