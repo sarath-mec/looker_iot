@@ -28,7 +28,7 @@ The dashboard design, the data modelling and how the code works are unchanged fr
 | [`looker_tech_ownership/`](looker_tech_ownership) | LookML project and **custom HTML visualizations** for the Tech Ownership Summary |
 | [`plugins/x_single_line.js`](plugins/x_single_line.js) | `~Single Line` custom visualization |
 | `Tech Ownership Summary.gif` | Demo of the Tech Ownership Summary and its drill-downs |
-| `IOT Dashboard.gif` | Demo of the IoT Region Level Map dashboard |
+| `IOT Dashboard.gif` | Demo of the IoT Region Level Map dashboard (see [section 2](#2-iot-device-health-dashboards)) |
 | `Geo.gif` | Demo of the BigQuery geo logic behind the IoT map pins |
 
 ---
@@ -55,16 +55,65 @@ The full LookML, plugin code, sample HTML, data pipelines (Airflow DAGs, Cloud F
 
 ---
 
-## 2. IoT Region Level Map
+## 2. IoT Device Health Dashboards
 
 ![IoT Dashboard](IOT%20Dashboard.gif)
 
-A LookML dashboard showing a device fleet's health by region:
+A set of LookML dashboards that track the health of a fleet of field IoT devices. The GIF shows the Region Level Map:
 
 - **Filters:** Pins Shown in Map (Valid / Both / Void), Heartbeat, Activity and Region.
 - **Map:** clustered device pins on a Google map, with a legend for heartbeat status (Live, Lost, Error, Never, Defective).
 - **Summary strip:** last heartbeat and activity times, total device count and table row count.
 - **Detail table:** device counts by map pin, heartbeat, activity bucket (Current Week / Month / Quarter…) and region, with average heartbeat and activity age, colour-coded per status.
+
+> The LookML project and pipelines behind these dashboards are not published here, because they are tied to a client's data model. This section explains the ideas in prose instead.
+
+### The main idea
+
+The project answers one operational question: **which devices have gone quiet, where are they, and who owns them?** It does this with two signals per device:
+
+- **Heartbeat:** is the device still checking in? Each device is classified as *Live*, *Lost*, *Error*, *Never* (never reported) or *Defective*.
+- **Activity:** when did it last do real work in the field? Each device falls into an age bucket: *Current Week*, *Month*, *Quarter*, *Year* or *Over a Year*.
+
+Two Airflow pipelines feed BigQuery:
+
+- **Daily:** loads the device master list, the ownership hierarchy and the latest activity.
+- **Hourly:** loads heartbeats incrementally. Only records that actually changed are written to the history, and incoming records are checked for bad data such as stale timestamps, future timestamps, missing GPS and invalid status.
+
+After each run, BigQuery rebuilds a pre-aggregated reporting layer. A refresh marker table drives Looker's cache, so dashboards reload as soon as new data lands and never before.
+
+Every device belongs to a five-level ownership hierarchy: **Region → Hub → Territory/Rep → Customer account → Device**. There is one dashboard per level, plus:
+
+- a device history search;
+- a heartbeat/activity calendar;
+- a "performance within hierarchy" bubble chart: device count as bubble size, average activity age on X, average heartbeat age on Y.
+
+### How the explores work
+
+- **One hierarchical explore drives all five map dashboards.** Instead of five separate models, a single pre-aggregated table stores the whole hierarchy nested inside itself: regions contain hubs, which contain territories, and so on down to devices. Each level already carries its own totals. The explore unnests only as deep as the fields a user picks.
+- **Level-aware fields.** The location, hierarchy label and every measure use Liquid (`_in_query`) to detect the deepest level in the query and switch to that level's pin and pre-computed totals. Region-level queries never touch device rows, so the same "Geo Point" or "Device Count" field works at every level.
+- **Averages that don't skew.** Each level stores *total age* and *device count* rather than an average, so the dashboards report an exact weighted mean. They never average a set of averages.
+- **Filters that follow you down.** Every drill-down link carries the current map-pin mode, heartbeat, activity and parent hierarchy filters into the next dashboard. Clicking a region opens the hub view already filtered, and so on down to one device's history.
+- **A legend that never changes colour.** The pipeline adds empty placeholder rows for every heartbeat status, and the custom filters always let those rows through. Every status therefore stays in the map legend with a fixed colour, even when a filter leaves no devices in that state.
+- **Partition pruning in the history explore.** The device history explore uses templated filters to push the selected device and date range into the history subqueries. BigQuery then scans only the partitions it needs, not the whole history.
+- **A flat explore for analysts.** Alongside the hidden map explore, a flat device-level explore exposes every attribute for ad-hoc analysis. The map explore is reserved for the formatted dashboards.
+
+### The part I find most interesting: map pins that never overlap
+
+A map of thousands of devices has two problems:
+
+- many pins share the same location;
+- some devices have no GPS fix at all.
+
+The project solves both in SQL, before Looker draws anything:
+
+1. **Pins sit at the centroid of their children.** A hub's pin sits at the geographic centre of its territories, a territory's pin at the centre of its customer accounts, and so on.
+2. **Pins that share a spot are fanned out into a ring.** At each level, one location can hold several heartbeat × activity combinations. These are spread evenly around a circle in status order, with the first one (healthiest heartbeat and most recent activity) kept at the centre.
+3. **The ring is calculated in map-tile space, not in degrees.** The UDF projects the point into Web Mercator tile coordinates for a given zoom level, offsets it by sine and cosine around the circle, and projects it back to latitude and longitude. The ring therefore has the same on-screen size wherever it is on the globe, with no stretching near the poles. Each hierarchy level uses its own zoom (deeper levels use tighter rings), so the pins look right at the zoom each dashboard opens at.
+4. **Large groups get two rings.** Up to 12 pins fit on one ring. For more, about a third go on an inner ring and the rest on an outer ring at twice the radius, so pins never touch.
+5. **Devices without GPS are parked in a "Void" cluster.** They are placed at a fixed point in the ocean and arranged in the same rings, ordered by hierarchy. They stay visible and clickable instead of disappearing. The *Pins Shown in Map* parameter (Valid / Both / Void) then filters valid and void pins on the dashboard.
+
+All of this is computed once per pipeline run and stored as plain coordinates, so the dashboards stay fast. The Stack Overflow question below is where this circle logic started.
 
 ### Geo point distribution (BigQuery)
 
@@ -88,7 +137,7 @@ SELECT
 FROM params
 ```
 
-The IoT LookML model, its BigQuery datasets and the `ranked_point` UDF are not included in this repo.
+The IoT LookML model, its BigQuery datasets and the full `ranked_point` UDF are not included in this repo.
 
 ---
 

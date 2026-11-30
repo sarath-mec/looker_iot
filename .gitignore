@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Private source project (explained in README, not published)
+gcp-looker-iot-main/
