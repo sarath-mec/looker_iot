@@ -34,7 +34,7 @@ The GIF also shows the drill-down flow: the Zendesk and JIRA detail dashboards (
 
 **Data flow:** Zendesk, JIRA, GA4 and Grafana APIs → daily Airflow DAGs and Cloud Functions → BigQuery → LookML views and explores → custom HTML visualizations.
 
-The full LookML, plugin code, sample HTML and setup steps are in [`looker_tech_ownership/README.md`](looker_tech_ownership/README.md).
+The full LookML, plugin code, sample HTML, data pipelines (Airflow DAGs, Cloud Functions, BigQuery DDL) and setup steps are in [`looker_tech_ownership/README.md`](looker_tech_ownership/README.md).
 
 ---
 
@@ -52,6 +52,8 @@ A LookML dashboard showing a device fleet's health by region:
 ### Geo point distribution (BigQuery)
 
 ![Geo](Geo.gif)
+
+> I asked how to do this on Stack Overflow: [Giving a spatial GEOGPOINT in BigQuery, how can we plot X points surrounded equally?](https://stackoverflow.com/questions/77226936/giving-a-spatial-geogpoint-in-bigquery-how-can-we-plot-x-points-surrounded-equa)
 
 Devices without exact coordinates are spread around a central point so they don't stack on one map pin. A BigQuery UDF, `looker_iot_model.ranked_point`, places `num_points` points evenly on a circle around a `geo_point`, and the circle's diameter scales with the map zoom level. The GIF shows this in BigQuery Geo Viz with 48 points around San Francisco:
 

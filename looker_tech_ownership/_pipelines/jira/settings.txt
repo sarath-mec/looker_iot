@@ -1,0 +1,31 @@
+####################################################################################################
+Airflow Variables
+#---------------------------------------------------------------------------------------------------
+jira_pipeline_last_runtime: None
+#---------------------------------------------------------------------------------------------------
+jira_pipeline_settings :
+{
+  "project_id":"<project_id>",
+  "dataset_id":"looker_tech_model",
+  "table_id":"__dump_jira_daily",
+  "location":"US",
+  "secret_access_key":"projects/<project_id>/secrets/looker_secrets/versions/latest",
+  "pipeline_start_date":"2023-07-07T00:00:00",
+  "schedule_interval_days":1,
+  "merge_script":"script-jira_merge.sql",
+  "full_refresh":false,
+  "bq_sleep_seconds":10,
+  "bq_batch_size":1000
+}
+####################################################################################################
+Secrets
+#---------------------------------------------------------------------------------------------------
+looker_secrets:
+{
+    "JIRA": {
+        "url": "https://your-site.atlassian.net",
+        "user": "service-account@example.com",
+        "access_token": "XXXX"
+    }
+}
+####################################################################################################

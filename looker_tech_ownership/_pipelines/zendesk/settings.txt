@@ -1,0 +1,31 @@
+####################################################################################################
+Airflow Variables
+#---------------------------------------------------------------------------------------------------
+zendesk_pipeline_last_runtime: None
+#---------------------------------------------------------------------------------------------------
+zendesk_pipeline_settings :
+{
+  "project_id":"<project_id>",
+  "dataset_id":"looker_tech_model",
+  "table_id":"__dump_zendesk_daily",
+  "location":"US",
+  "secret_access_key":"projects/<project_id>/secrets/looker_secrets/versions/latest",
+  "pipeline_start_date":"2023-07-07T00:00:00",
+  "schedule_interval_days":1,
+  "merge_script":"script-zendesk_merge.sql",
+  "full_refresh":true,
+  "bq_sleep_seconds":10,
+  "bq_batch_size":100
+}
+####################################################################################################
+Secrets
+#---------------------------------------------------------------------------------------------------
+looker_secrets:
+{
+    "Zendesk": {
+        "url": "https://your-subdomain.zendesk.com",
+        "user": "service-account@example.com",
+        "pass": "XXXX"
+    }
+}
+####################################################################################################

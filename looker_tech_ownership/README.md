@@ -18,7 +18,7 @@ Source APIs ──► daily pipelines ──► BigQuery ──► LookML views 
                                                                   drill-down LookML dashboards
 ```
 
-The ingestion pipelines (Airflow DAGs, Cloud Functions and BigQuery DDL/merge scripts) are not included in this repo.
+The ingestion code is in [`_pipelines/`](_pipelines) (see [Data pipelines](#data-pipelines)).
 
 ## Custom visualizations
 
@@ -49,12 +49,26 @@ Features used in the detail views:
 - `link:` parameters to jump to the source ticket or to a filtered drill-down dashboard
 - `tier` dimensions for age buckets, plus *Age in Days* and *Idle Since Days* measures
 
+## Data pipelines
+
+Every source lands in BigQuery: Zendesk and JIRA go through daily Airflow (Cloud Composer) DAGs into `looker_tech_model`, while GA4 and Grafana go through Cloud Functions called live by BigQuery remote functions in `looker_apis`.
+
+| Source | Files | How it works |
+| --- | --- | --- |
+| Zendesk | [`daily-zendesk-bigquery-pipeline.py`](_pipelines/zendesk/daily-zendesk-bigquery-pipeline.py), [`zendesk-biquery-ddl.sql`](_pipelines/zendesk/zendesk-biquery-ddl.sql), [`script-zendesk_merge.sql`](_pipelines/zendesk/script-zendesk_merge.sql), [`settings.txt`](_pipelines/zendesk/settings.txt) | An Airflow DAG truncates a JSON dump table, then pulls tickets (a full load, or incremental by `updated_at`) together with custom-field definitions. A staging view parses the JSON and buckets each ticket's status and priority, the merge script upserts into `zendesk_tickets`, and `zendesk_summary_metrics` rolls everything up into one row. |
+| JIRA | [`daily-jira_data_pipeline.py`](_pipelines/jira/daily-jira_data_pipeline.py), [`jira-biquery-ddl.sql`](_pipelines/jira/jira-biquery-ddl.sql), [`script-jira_merge.sql`](_pipelines/jira/script-jira_merge.sql), [`settings.txt`](_pipelines/jira/settings.txt) | The same pattern, using a JQL search with pagination. Statuses are bucketed into Open, Blocked, Deployment and Closed, and the results are merged into `jira_issues` and `jira_summary_metrics`. |
+| GA4 | [`cloud_function-ga4_summary_data.py`](_pipelines/ga4/cloud_function-ga4_summary_data.py), [`ga4-bigquery-ddl.sql`](_pipelines/ga4/ga4-bigquery-ddl.sql) | A Cloud Function calls the GA4 Data API for each configured property, running them in parallel threads. It returns the last 30 days and the previous 30 days, with report-level and metric-level filters. The `ga4_summary_report` view unnests the result. |
+| Grafana | [`cloud_function-grafana_uptime_data.py`](_pipelines/grafana/cloud_function-grafana_uptime_data.py), [`grafana-bigquery-ddl.sql`](_pipelines/grafana/grafana-bigquery-ddl.sql) | A Cloud Function sends Prometheus `probe_success` queries through the Grafana API for each group of hosts and period (1d, 7d, 30d). The `grafana_uptime_metrics` and `grafana_uptime_pivot` views expose the results. |
+
+The `settings.txt` files show the Airflow Variables and Secret Manager JSON each DAG expects, with placeholder values. The `cloud_function-testing.sh` scripts call a deployed function with `curl`.
+
 ## Setup
 
-1. Point the `connection` in `models/tech_ownership.model.lkml` at your BigQuery connection, with the `looker_tech_model` and `looker_apis` datasets.
-2. Replace the placeholder hosts:
+1. Run the DDL scripts in `_pipelines/*/` and deploy the DAGs and Cloud Functions, replacing `<project_id>`, the GA4 `report_config` and the Grafana `report_filter` hosts with your own.
+2. Point the `connection` in `models/tech_ownership.model.lkml` at your BigQuery connection, with the `looker_tech_model` and `looker_apis` datasets.
+3. Replace the placeholder hosts:
    - `your-instance.cloud.looker.com`: your Looker instance (used for drill-down links in `_plugins/*.js`)
    - `your-subdomain.zendesk.com` and `your-site.atlassian.net`: in `views/zendesk_data.view.lkml` and `views/jira_data.view.lkml`
    - `your-grafana.example.com`: in `_plugins/grafana_metrics.js`
-3. Edit `style_master_lookup` in `_plugins/ga4_metrics.js` so it maps your GA4 `datasource` names to their logos and links.
-4. Build the Tech Ownership Summary by adding one tile per `*_summary_metrics`, `ga4_summary_report` or `grafana_uptime_pivot` explore and choosing the matching `x_*` visualization.
+4. Edit `style_master_lookup` in `_plugins/ga4_metrics.js` so it maps your GA4 `datasource` names to their logos and links.
+5. Build the Tech Ownership Summary by adding one tile per `*_summary_metrics`, `ga4_summary_report` or `grafana_uptime_pivot` explore and choosing the matching `x_*` visualization.
